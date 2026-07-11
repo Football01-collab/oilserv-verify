@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oil Serv Limited — Product Verification</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #7D351A; }
+    iframe { border: none; width: 100%; height: 100vh; display: block; }
+  </style>
+</head>
+<body>
+  <!--
+    HOW TO USE THIS FILE
+    =====================
+    1. Replace YOUR_SCRIPT_ID_HERE below with your actual Apps Script
+       deployment ID (the long string in your .../exec URL).
+    2. Upload this file to any web host — GitHub Pages, Netlify, Vercel
+       (all free), or your own domain if you have hosting — and name it
+       e.g. "verify.html".
+    3. Point your barcodes at THIS page instead of the raw script.google.com
+       link, keeping the same ?id= parameter, e.g.:
+         https://yourdomain.com/verify.html?id=OSL001
+       (or, on GitHub Pages: https://yourusername.github.io/repo/verify.html?id=OSL001)
+    4. This page reads the "id" from its own URL and loads your real
+       product page inside an invisible-border iframe — since the app is
+       no longer visited directly at script.google.com, Google's
+       "created by a Google Apps Script user" banner won't appear.
+
+    Nothing on the Apps Script side needs to change — XFrameOptionsMode
+    is already set to ALLOWALL in Code.gs specifically to support this.
+  -->
+  <iframe id="appFrame" src=""></iframe>
+
+  <script>
+    const SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwkSyE0MgMBqF7DmNnS81EE9v_tBmOlaOc_uvqOUckMR99WAi1GQU9coWzKxthGWqgAJA/exec';
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const target = id
+      ? SCRIPT_EXEC_URL + '?id=' + encodeURIComponent(id)
+      : SCRIPT_EXEC_URL;
+
+    document.getElementById('appFrame').src = target;
+  </script>
+</body>
+</html>
+add verify page
